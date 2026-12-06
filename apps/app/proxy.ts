@@ -45,9 +45,8 @@ export async function proxy(request: NextRequest) {
 	]);
 
 	if (workspace.gate === "required") return sendTo(ONBOARDING_PATH, request);
-	if (research === "required") return sendTo(RESEARCH_PATH, request);
 
-	const settled = workspace.gate === "settled" && research === "settled";
+	const settled = workspace.gate === "settled" && research !== "unknown";
 
 	if (!settled || !workspace.slug) return NextResponse.next();
 
